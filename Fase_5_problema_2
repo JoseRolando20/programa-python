@@ -1,0 +1,50 @@
+from typing import List, Union
+
+# Jose Rolando Chicangana Anacona
+# Solucion problema numero 2 
+#Se requiere implementar una funcionalidad que aplique una promoción a ciertos productos del menú
+
+# calcular el precio final de un producto aplicando 15% de descuento
+def calcular_precio_final(categoria_producto, precio_base, categoria_objetivo, umbral_precio):
+    if categoria_producto == categoria_objetivo and precio_base > umbral_precio:
+        descuento = precio_base * 0.15
+        precio_final = precio_base - descuento
+        return precio_final
+    else:
+        return precio_base
+
+#Recorre la matriz de productos, procesa cada producto y aplica la promoción si corresponde
+def generar_reporte_menu(matriz_menu: List[List[Union[str, int]]], categoria_objetivo, umbral_precio):
+    reporte = []
+    for producto in matriz_menu:
+        nombre_producto = producto[0]
+        categoria_producto = producto[1]
+        precio_base = producto[2]
+        precio_final = calcular_precio_final(categoria_producto, precio_base, categoria_objetivo, umbral_precio)
+        reporte.append((nombre_producto, categoria_producto, precio_base, precio_final))
+    return reporte
+
+# matriz de productos del menú
+def main():
+    matriz_menu = [
+        ["Hamburguesa especial", "comida", 25000],
+        ["Perro caliente", "comida", 12000],
+        ["Pizza familiar", "comida", 45000],
+        ["Jugo natural", "bebida", 8000],
+        ["Cerveza artesanal", "bebida", 22000],
+        ["Torta de chocolate", "postre", 18000],
+        ["Helado de vainilla", "postre", 15000]
+    ]
+
+    # Configuracion de parametros de la promocion
+    categoria_objetivo = "comida"
+    umbral_precio = 20000
+
+    reporte = generar_reporte_menu(matriz_menu, categoria_objetivo, umbral_precio)
+
+    for nombre, categoria, precio_base, precio_final in reporte:
+        print(nombre, categoria, precio_base, precio_final)
+
+
+if __name__ == "__main__":
+    main()  
